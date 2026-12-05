@@ -9,13 +9,17 @@
   --font-body: 'IBM Plex Sans', sans-serif;
   --font-display: 'Anton', sans-serif;
 
-body {
-  font-family: IBM Plex Sans, sans-serif;
-  margin:0 auto;
+
+
+.body {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 p {
-  font-family: IBM Plex Sans, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   text-align: left;
   line-height: 1.8;
 }
@@ -24,7 +28,7 @@ p {
 
 .navbar {
   background-color: #62665D;
-  font-family: IBM Plex Sans, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 .navbar-brand {
@@ -32,7 +36,7 @@ p {
   font-family: 'Anton', sans-serif;
   font-weight: 700;
   font-size: 2rem;
-  margin-right: 0 auto;
+  margin-right: 0;
 }
 
 .orange {
@@ -44,26 +48,33 @@ p {
   text-transform: uppercase;
 }
 
-
 .navbar-brand:hover {
   color: #fff;
 }
 
-.full-link {
-  color: #d5c6a9;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-weight: 100;
-  font-size: 1rem;
-  text-decoration: underline;
-  margin-right: 0 auto;
-  padding: 0 10px;
+#navbarToggleExternalContent {
+  width: 100%;
 }
 
 #navbarToggleExternalContent .bg-dark {
+  width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 20px;  /* had to ask for help on this one */
+  text-align: center;
+}
+
+.full-link {
+  padding: 10px;
+  text-decoration: none;
+  color: #d5c6a9;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1rem;
+}
+
+.full-link:hover {
+  color: #fff;
 }
 
 /* Hero */
@@ -104,7 +115,7 @@ p {
 }
 
 .h1 {
-  font-family: Anton, sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: 6em;
   font-weight: 400;
   line-height: 1;
@@ -114,21 +125,29 @@ p {
   color: #d5c6a9;
 }
 
-.h2 {
-  font-family: Anton, sans-serif;
-  font-weight: 400;
-}
 
-.chapter-head {
-  font-family: IBM Plex Sans, sans-serif;
+/* Not using .chapter-head {
+  font-family: 'IBM Plex Sans', sans-serif;
   font-size: 2em;
   font-weight: 700;
   padding-top: 20px;
   color: #a64f36;
+} */
+
+.smog-divider {
+  font-family: 'Anton', sans-serif;
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #a64f36;
+  text-align: left;
+  padding: 50px 0 20px;
+  margin: 60px 0 30px;
+  border-bottom: 1px solid #a69b89;
 }
 
 .byline {
-  font-family: IBM Plex Sans, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   color: #d5c6a9;
   text-transform: uppercase;
   font-size: 1em;
@@ -137,7 +156,7 @@ p {
 }
 
 .dateline {
-  font-family: IBM Plex Sans, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   color: #d5c6a9;
   font-style: italic;
   text-align: left;
@@ -160,11 +179,11 @@ p {
 /* Images and captions */
 
 .stack-image {
-  display: block;
-  width: 100%;
-  max-width: 900px;
-  height: auto;
   margin: 30px auto 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 100%;
 }
 
 iframe {
@@ -180,8 +199,8 @@ iframe {
   max-width: 900px;
   margin: 0 auto;
   padding: 10px 0 30px;
-  font-family: IBM Plex Sans, sans-serif;
-  font-size: 0.85em;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: .75em;
   color: #999;
 }
 
@@ -189,12 +208,42 @@ iframe {
   display: flex;
   flex-wrap: wrap;
   max-width: 100%;
+  align-items: center;
 }
 
-.stack-image {
+
+img {
   max-width: 100%;
   height: auto;
 }
+
+.carousel {
+  max-width: 75%;
+  margin: 30px auto;
+}
+
+.carousel-inner img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 8%;
+  opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: #62665D;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  background-size: 50%;
+  padding: 10px;
+}
+
 /* Opening quote */
 
 .opening-quote {
@@ -203,7 +252,7 @@ iframe {
 }
 
 .pull-quote {
-  font-family: Anton, sans-serif;
+  font-family: 'Anton', sans-serif;
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.2;
   color: #d5c6a9;
@@ -221,7 +270,7 @@ iframe {
 }
 
 .quote-attribution {
-  font-family: IBM Plex Sans, sans-serif;
+  font-family: 'IBM Plex Sans', sans-serif;
   color: #d5c6a9;
   font-size: 0.8rem;
   letter-spacing: 0.12em;
@@ -229,19 +278,7 @@ iframe {
   text-align: right;
 }
 
-/* Section headings */
 
-.smog-divider {
-  font-family: Anton, sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: #a64f36;
-  text-align: left;
-  padding: 50px 0 20px;
-  margin: 60px 0 30px;
-  border-bottom: 1px solid #a69b89;
-}
 
 /* Scroll animation */
 
@@ -264,25 +301,30 @@ iframe {
   }
 }
 
-/* Decorative elements */
-
-.space {
-  padding: 50px;
-}
 
 /* Footer */
 
 .footer {
-  background: #000;
-  min-height: 100px;
-  padding: 25px 0;
-  margin-top: 100px;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 40px 20px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(
+    to top,
+    rgba(51, 60, 59, 0.98) 0%,
+    rgba(51, 60, 59, 0.75) 40%,
+    rgba(51, 60, 59, 0.05) 100%
+  );
+  color: white;
+  text-align: center;
 }
 
-.footer p {
-  font-family: IBM Plex Sans, sans-serif;
-  color: #fff;
-}
+ .footer p {
+  text-align: center;
+  font-family: 'Anton', sans-serif;
+  margin-bottom: 10px;
+  color: #333C3B;
+} 
 
 /* Mobile */
 
@@ -312,7 +354,7 @@ iframe {
   }
 
   .pull-quote {
-    font-size: (2rem);
+    font-size: 1.5rem;
     margin-bottom: 45px;
   }
 
@@ -340,5 +382,13 @@ iframe {
 
   .orange {
     font-size: 1rem;
+  }
+
+  .full-link {
+    font-size: 0.8rem;
+  }
+
+  .smog-divider {
+    font-size: 1.5rem;
   }
 }
