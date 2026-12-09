@@ -11,7 +11,6 @@
 
 
 .container {
-  max-width: 100%;
   margin: 0 auto;
   font-family: 'IBM Plex Sans', sans-serif;
 }
@@ -174,7 +173,6 @@ p {
   margin-bottom: 1.5em;
   text-align: left;
   line-height: 1.8;
-  margin-bottom: 1.5em;
 }
 
 /* Images and captions */
