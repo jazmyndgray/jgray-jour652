@@ -1,27 +1,26 @@
 
-/* Styles for the Lahore smog story */
-  --dust: #D5C6A9;
+/* Styles for smog story */
+ /* --dust: #D5C6A9;
   --haze: #A69B89;
   --olive: #62665D;
   --charcoal: #333C3B;
   --rust: #A64F36;
 
-  --font-body: 'IBM Plex Sans', sans-serif;
-  --font-display: 'Anton', sans-serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --display: 'Anton', sans-serif; */
 
 
-
-.body {
+.container {
   max-width: 100%;
   margin: 0 auto;
-  padding: 0;
   font-family: 'IBM Plex Sans', sans-serif;
 }
 
-p {
-  font-family: 'IBM Plex Sans', sans-serif;
-  text-align: left;
-  line-height: 1.8;
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: center;
 }
 
 /* Navigation */
@@ -31,12 +30,13 @@ p {
   font-family: 'IBM Plex Sans', sans-serif;
 }
 
-.navbar-brand {
+.navbar-title {
   color: #A64F36;
   font-family: 'Anton', sans-serif;
   font-weight: 700;
   font-size: 2rem;
   margin-right: 0;
+  text-decoration: none;
 }
 
 .orange {
@@ -46,23 +46,20 @@ p {
   font-size: 2rem;
   margin: 0 auto;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
-.navbar-brand:hover {
-  color: #fff;
-}
-
-#navbarToggleExternalContent {
-  width: 100%;
-}
 
 #navbarToggleExternalContent .bg-dark {
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   text-align: center;
+}
+
+.navbar-toggler {
+  margin-right: 5px;
 }
 
 .full-link {
@@ -71,20 +68,21 @@ p {
   color: #d5c6a9;
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 1rem;
+  text-align: center;
+  display: inline-block;
 }
 
 .full-link:hover {
   color: #fff;
 }
 
-/* Hero */
+/* Hero & Text Styles*/
 
 .hero {
   position: relative;
   width: 100%;
   height: 100% auto;
   overflow: hidden;
-  background-color: #333c3b;
 }
 
 .hero-image {
@@ -92,7 +90,6 @@ p {
   width: 100%;
   height: 100% auto;
   object-fit: cover;
-  object-position: center;
 }
 
 .hed-overlay {
@@ -124,7 +121,6 @@ p {
   margin-bottom: 20px;
   color: #d5c6a9;
 }
-
 
 /* Not using .chapter-head {
   font-family: 'IBM Plex Sans', sans-serif;
@@ -164,15 +160,20 @@ p {
   font-size: 0.8em;
 }
 
+
 /* Story body */
 
 .body {
   max-width: 850px;
   margin: 0 auto;
   padding: 20px;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
 
 p {
+  margin-bottom: 1.5em;
+  text-align: left;
+  line-height: 1.8;
   margin-bottom: 1.5em;
 }
 
@@ -194,23 +195,15 @@ iframe {
   margin: 30px auto 30px auto;
 }
 
-.caption {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 10px 0 30px;
+figcaption {
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: .75em;
   color: #999;
+  text-align: right;
+  margin-right: 20px;
+  margin-left: 20px;
+  margin-bottom: 20px;
 }
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  max-width: 100%;
-  align-items: center;
-}
-
 
 img {
   max-width: 100%;
@@ -218,7 +211,7 @@ img {
 }
 
 .carousel {
-  max-width: 75%;
+  max-width: 50%;
   margin: 30px auto;
 }
 
@@ -257,6 +250,7 @@ img {
   line-height: 1.2;
   color: #d5c6a9;
   margin-bottom: 65px;
+  padding: 0 5%;
 }
 
 .pull-quote:nth-child(2) {
@@ -276,6 +270,7 @@ img {
   letter-spacing: 0.12em;
   margin-top: 65px;
   text-align: right;
+  padding-right: 5%;
 }
 
 
@@ -305,32 +300,41 @@ img {
 /* Footer */
 
 .footer {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
   padding: 40px 20px 20px;
-  box-sizing: border-box;
-  background: linear-gradient(
-    to top,
-    rgba(51, 60, 59, 0.98) 0%,
-    rgba(51, 60, 59, 0.75) 40%,
-    rgba(51, 60, 59, 0.05) 100%
-  );
-  color: white;
-  text-align: center;
+  background: #333C3B;
 }
 
- .footer p {
-  text-align: center;
+.footer p {
   font-family: 'Anton', sans-serif;
   margin-bottom: 10px;
-  color: #333C3B;
-} 
+  text-align: center;
+  color: #d5c6a9;
+}
+
+
+.btn-outline-light {
+  color: #d5c6a9;
+  border-color: #d5c6a9;
+  font-family: 'Anton', sans-serif;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  color: #fff;
+  background-color: #62665D;
+}
+
+.mobile-text {
+  display: none;
+}
+
 
 /* Mobile */
 
 @media (max-width: 1000px) {
   .hero {
-    height: 550px;
+    height: 100% auto;
   }
 
   .hed-overlay {
@@ -341,9 +345,6 @@ img {
     font-size: 4rem;
   }
 
-  .hero-deck {
-    font-size: 1rem;
-  }
 
   .body {
     padding: 15px;
@@ -354,7 +355,7 @@ img {
   }
 
   .pull-quote {
-    font-size: 1.5rem;
+  font-size: clamp(1.8rem, 5vw, 3rem);
     margin-bottom: 45px;
   }
 
@@ -369,14 +370,11 @@ img {
   .smog-divider {
     padding-top: 35px;
     margin-top: 40px;
+    font-size: 1.5rem;
   }
 
-  .space {
-    padding: 25px;
 
-  }
-
-  .navbar-brand {
+  .navbar-title {
     font-size: 1rem;
   }
 
@@ -386,9 +384,52 @@ img {
 
   .full-link {
     font-size: 0.8rem;
+    padding: 5px;
   }
 
-  .smog-divider {
-    font-size: 1.5rem;
+  #navbarToggleExternalContent .bg-dark {
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.desktop-text {
+    display: none;
+  }
+
+.mobile-text {
+    display: inline;
+  }
+
+figcaption {
+    margin-bottom: 40px;
+    font-style: italic;
   }
 }
+
+/* For head on smaller screens*/
+@media (max-width: 600px) {
+  .h1 {
+    font-size: 2rem;
+    line-height: 1;
+    max-width: 100%;
+  }
+
+  .hed-overlay {
+    padding: 15px;
+    padding-bottom: 25px;
+  }
+
+  .carousel {
+    max-width: 100%;
+}
+
+.navbar-title {
+    font-size: 0.8rem;
+  }
+
+  .orange {
+    font-size: 0.8rem;
+  }
+}
+
