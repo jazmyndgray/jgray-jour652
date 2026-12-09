@@ -80,27 +80,22 @@
 .hero {
   position: relative;
   width: 100%;
-  height: 100% auto;
   overflow: hidden;
 }
 
 .hero-image {
   display: block;
   width: 100%;
-  height: 100% auto;
-  object-fit: cover;
+  height: auto;
 }
 
 .hed-overlay {
   position: absolute;
-  height: 100% auto;
   inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: 40px;
-  padding-left: 40px;
-  padding-right: 40px;
+  padding: 40px;
   padding-bottom: 150px;
   background: linear-gradient(
     to top,
@@ -407,15 +402,33 @@ figcaption {
 
 /* For head on smaller screens*/
 @media (max-width: 600px) {
-  .h1 {
-    font-size: 2rem;
-    line-height: 1;
-    max-width: 100%;
+  .hero {
+    min-height: 450px;
+  }
+
+  .stack-image {
+    padding: 10px;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
   }
 
   .hed-overlay {
-    padding: 15px;
-    padding-bottom: 25px;
+    position: absolute;
+    inset: 0;
+    padding: 20px 15px 25px;
+    justify-content: flex-end;
+    box-sizing: border-box;
+  }
+
+  .h1 {
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-top: 0;
+    margin-bottom: 10px;
   }
 
   .carousel {
